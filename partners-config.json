@@ -1,0 +1,110 @@
+{
+  "brand": {
+    "name": "Simple Life Rituals",
+    "baseUrl": "https://simpleliferituals.com",
+    "supportEmail": "info@simpleliferituals.com"
+  },
+  "destinations": [
+    {
+      "id": "home_duo",
+      "label": "Homepage / Wash-Day Duo",
+      "shortLabel": "Wash-Day Duo",
+      "path": "/#wash-day-duo",
+      "price": "Duo Bundle",
+      "summary": "Homepage featuring the Wash-Day Duo bundle"
+    },
+    {
+      "id": "homepage",
+      "label": "Homepage (Storefront)",
+      "shortLabel": "Homepage",
+      "path": "/",
+      "price": "All Products",
+      "summary": "Simple Life Rituals main storefront"
+    },
+    {
+      "id": "scalp_comb",
+      "label": "Precision Scalp Oil Applicator Comb ($29.95)",
+      "shortLabel": "Scalp Oil Comb ($29.95)",
+      "path": "/products/precision-scalp-oil-applicator-comb",
+      "price": "$29.95",
+      "summary": "Mess-free scalp oil applicator comb (ships empty)"
+    },
+    {
+      "id": "hair_towel",
+      "label": "Hair Towel Wrap ($25.00)",
+      "shortLabel": "Hair Towel Wrap ($25.00)",
+      "path": "/products/hair-towel-wrap",
+      "price": "$25.00",
+      "summary": "100g plush coral fleece hair towel wrap"
+    }
+  ],
+  "channels": [
+    {
+      "id": "fb_cta",
+      "label": "Facebook Page CTA",
+      "utmSource": "facebook",
+      "utmMedium": "team",
+      "utmContent": "page_cta"
+    },
+    {
+      "id": "fb_comment",
+      "label": "Facebook Pinned Comment",
+      "utmSource": "facebook",
+      "utmMedium": "team",
+      "utmContent": "pinned_comment"
+    },
+    {
+      "id": "ig_bio",
+      "label": "Instagram Bio",
+      "utmSource": "instagram",
+      "utmMedium": "team",
+      "utmContent": "bio_link"
+    },
+    {
+      "id": "pinterest_pin",
+      "label": "Pinterest Pin",
+      "utmSource": "pinterest",
+      "utmMedium": "team",
+      "utmContent": "pin_url"
+    },
+    {
+      "id": "tiktok_bio",
+      "label": "TikTok Bio",
+      "utmSource": "tiktok",
+      "utmMedium": "team",
+      "utmContent": "bio_link"
+    }
+  ],
+  "partners": [
+    {
+      "id": "partner1",
+      "partnerName": "Partner 1",
+      "discountCode": "TEAM15",
+      "discountLabel": "15% OFF",
+      "status": "placeholder",
+      "pages": [
+        {
+          "slug": "team_p1_page1",
+          "name": "Page 1 - Facebook Reels (Scalp Care)",
+          "platform": "Facebook",
+          "defaultChannel": "fb_comment",
+          "defaultDestination": "scalp_comb"
+        },
+        {
+          "slug": "team_p1_page2",
+          "name": "Page 2 - Instagram (Wash-Day Rituals)",
+          "platform": "Instagram",
+          "defaultChannel": "ig_bio",
+          "defaultDestination": "home_duo"
+        },
+        {
+          "slug": "team_p1_page3",
+          "name": "Page 3 - Pinterest (Cozy Hair Care)",
+          "platform": "Pinterest",
+          "defaultChannel": "pinterest_pin",
+          "defaultDestination": "hair_towel"
+        }
+      ]
+    }
+  ]
+}
