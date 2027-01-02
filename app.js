@@ -1,11 +1,11 @@
-/* Simple Life Rituals - Public Partner Guide Application
-   Loads partners-config.json (with offline fallback) and generates tracked
-   auto-discount links plus FTC-safe US English copy-paste templates. */
+/* Simple Life Rituals - Partner Guide v2.0
+   One-tap low-tech Vietnamese link generator for Melissa Carter & Lauren Mitchell. */
 
 (function () {
   "use strict";
 
   var FALLBACK_CONFIG = {
+    version: "2.0",
     brand: {
       name: "Simple Life Rituals",
       baseUrl: "https://simpleliferituals.com",
@@ -13,102 +13,87 @@
     },
     destinations: [
       {
-        id: "home_duo",
-        label: "Homepage / Wash-Day Duo",
-        shortLabel: "Wash-Day Duo",
-        path: "/#wash-day-duo",
-        price: "Duo Bundle",
-        summary: "Homepage featuring the Wash-Day Duo bundle"
-      },
-      {
-        id: "homepage",
-        label: "Homepage (Storefront)",
-        shortLabel: "Homepage",
-        path: "/",
-        price: "All Products",
-        summary: "Simple Life Rituals main storefront"
-      },
-      {
         id: "scalp_comb",
-        label: "Precision Scalp Oil Applicator Comb ($29.95)",
-        shortLabel: "Scalp Oil Comb ($29.95)",
+        label: "Lược Tra Dầu Da Đầu ($29.95 -> $25.46)",
+        shortLabel: "Lược Tra Dầu",
+        badge: "Best cho Melissa",
         path: "/products/precision-scalp-oil-applicator-comb",
-        price: "$29.95",
-        summary: "Mess-free scalp oil applicator comb (ships empty)"
+        tier: "",
+        price: "$25.46 (giảm 15%)"
       },
       {
         id: "hair_towel",
-        label: "Hair Towel Wrap ($25.00)",
-        shortLabel: "Hair Towel Wrap ($25.00)",
+        label: "Khăn Quấn Tóc Siêu Nhẹ ($25.00 -> $21.25)",
+        shortLabel: "Khăn Quấn Tóc",
+        badge: "Best cho Lauren",
         path: "/products/hair-towel-wrap",
-        price: "$25.00",
-        summary: "100g plush coral fleece hair towel wrap"
+        tier: "",
+        price: "$21.25 (giảm 15%)"
+      },
+      {
+        id: "wash_day_duo",
+        label: "Combo 2 Món: Lược + Khăn ($54.95 -> $41.71)",
+        shortLabel: "Combo 2 Món",
+        badge: "Giảm 15% + Tự trừ $5",
+        path: "/products/precision-scalp-oil-applicator-comb",
+        wrapPath: "/products/hair-towel-wrap",
+        tier: "duo",
+        price: "$41.71 (tiết kiệm $13.24)"
+      },
+      {
+        id: "trio_set",
+        label: "Set 3 Món: 1 Lược + 2 Khăn ($79.95 -> $57.96)",
+        shortLabel: "Set 3 Món",
+        badge: "Giảm 15% + Tự trừ $10",
+        path: "/products/hair-towel-wrap",
+        tier: "trio",
+        price: "$57.96 (tiết kiệm $21.99)"
       }
     ],
     channels: [
-      {
-        id: "fb_cta",
-        label: "Facebook Page CTA",
-        utmSource: "facebook",
-        utmMedium: "team",
-        utmContent: "page_cta"
-      },
-      {
-        id: "fb_comment",
-        label: "Facebook Pinned Comment",
-        utmSource: "facebook",
-        utmMedium: "team",
-        utmContent: "pinned_comment"
-      },
-      {
-        id: "ig_bio",
-        label: "Instagram Bio",
-        utmSource: "instagram",
-        utmMedium: "team",
-        utmContent: "bio_link"
-      },
-      {
-        id: "pinterest_pin",
-        label: "Pinterest Pin",
-        utmSource: "pinterest",
-        utmMedium: "team",
-        utmContent: "pin_url"
-      },
-      {
-        id: "tiktok_bio",
-        label: "TikTok Bio",
-        utmSource: "tiktok",
-        utmMedium: "team",
-        utmContent: "bio_link"
-      }
+      { id: "fb_comment", label: "Bình luận ghim dưới Reels / Bài viết", shortLabel: "Bình luận Reels", utmSource: "facebook", utmMedium: "team", utmContent: "pinned_comment" },
+      { id: "fb_cta", label: "Nút Tìm hiểu thêm đầu Page", shortLabel: "Nút Đầu Page", utmSource: "facebook", utmMedium: "team", utmContent: "page_cta" },
+      { id: "fb_intro", label: "Link Website phần Giới thiệu", shortLabel: "Giới thiệu Page", utmSource: "facebook", utmMedium: "team", utmContent: "page_intro" },
+      { id: "ig_bio", label: "Instagram Bio Link", shortLabel: "Instagram Bio", utmSource: "instagram", utmMedium: "team", utmContent: "bio_link" },
+      { id: "pinterest_pin", label: "Pinterest Pin", shortLabel: "Pinterest Pin", utmSource: "pinterest", utmMedium: "team", utmContent: "pin_url" }
     ],
     partners: [
       {
-        id: "partner1",
-        partnerName: "Partner 1",
-        discountCode: "TEAM15",
-        discountLabel: "15% OFF",
-        status: "placeholder",
+        id: "melissa_carter",
+        partnerName: "Melissa Carter",
+        discountCode: "MELISSA15",
+        discountLabel: "15% OFF + $5/$10 Bundle",
+        status: "active",
         pages: [
           {
-            slug: "team_p1_page1",
-            name: "Page 1 - Facebook Reels (Scalp Care)",
+            slug: "melissa_carter",
+            name: "Melissa Carter",
+            tagline: "A little bit of everything",
+            monogram: "MC",
+            facebookUrl: "https://www.facebook.com/profile.php?id=61598355357463",
             platform: "Facebook",
+            focusLabel: "Chủ lực: Lược Tra Dầu & Combo 2 Món",
             defaultChannel: "fb_comment",
             defaultDestination: "scalp_comb"
-          },
+          }
+        ]
+      },
+      {
+        id: "lauren_mitchell",
+        partnerName: "Lauren Mitchell",
+        discountCode: "LAUREN15",
+        discountLabel: "15% OFF + $5/$10 Bundle",
+        status: "active",
+        pages: [
           {
-            slug: "team_p1_page2",
-            name: "Page 2 - Instagram (Wash-Day Rituals)",
-            platform: "Instagram",
-            defaultChannel: "ig_bio",
-            defaultDestination: "home_duo"
-          },
-          {
-            slug: "team_p1_page3",
-            name: "Page 3 - Pinterest (Cozy Hair Care)",
-            platform: "Pinterest",
-            defaultChannel: "pinterest_pin",
+            slug: "lauren_mitchell",
+            name: "Lauren Mitchell",
+            tagline: "Sunshine, messy hair & little adventures",
+            monogram: "LM",
+            facebookUrl: "https://www.facebook.com/lauren.mitchell.ST/",
+            platform: "Facebook",
+            focusLabel: "Chủ lực: Khăn Quấn Tóc & Combo 2 Món",
+            defaultChannel: "fb_comment",
             defaultDestination: "hair_towel"
           }
         ]
@@ -118,85 +103,85 @@
 
   var state = {
     config: FALLBACK_CONFIG,
-    mode: "preset",
-    flatPages: []
+    flatPages: [],
+    selectedSlug: "melissa_carter",
+    selectedDestId: "scalp_comb",
+    selectedChannelId: "fb_comment",
+    customOverride: null
   };
 
   var dom = {};
+  var toastTimer = null;
 
   function sanitizeCode(raw) {
-    var cleaned = String(raw || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
-    return cleaned || "TEAM15";
+    return String(raw || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "") || "MELISSA15";
   }
 
   function sanitizeSlug(raw) {
-    var cleaned = String(raw || "")
-      .trim()
-      .toLowerCase()
-      .replace(/[^a-z0-9_-]+/g, "_")
-      .replace(/^_+|_+$/g, "");
-    return cleaned || "team_p1_page1";
+    return (
+      String(raw || "")
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9_-]+/g, "_")
+        .replace(/^_+|_+$/g, "") || "melissa_carter"
+    );
   }
 
   function normalizeRedirectPath(path) {
-    var cleanPath = String(path || "/").trim();
-    if (!cleanPath.startsWith("/")) {
-      cleanPath = "/" + cleanPath;
-    }
-    return cleanPath.replace(/#/g, "%23");
+    var clean = String(path || "/").trim();
+    if (!clean.startsWith("/")) clean = "/" + clean;
+    return clean.replace(/#/g, "%23");
   }
 
   function buildPartnerLink(opts) {
     var baseUrl = String(state.config.brand.baseUrl || "https://simpleliferituals.com").replace(/\/+$/, "");
     var code = sanitizeCode(opts.code);
     var redirectPath = normalizeRedirectPath(opts.path);
-    var utmSource = encodeURIComponent(opts.utmSource || "facebook");
-    var utmMedium = encodeURIComponent(opts.utmMedium || "team");
-    var utmCampaign = encodeURIComponent(sanitizeSlug(opts.slug));
-    var utmContent = encodeURIComponent(opts.utmContent || "pinned_comment");
-
-    return (
-      baseUrl +
-      "/discount/" +
-      encodeURIComponent(code) +
-      "?redirect=" +
-      redirectPath +
-      "&utm_source=" +
-      utmSource +
-      "&utm_medium=" +
-      utmMedium +
-      "&utm_campaign=" +
-      utmCampaign +
-      "&utm_content=" +
-      utmContent
-    );
+    var params = ["redirect=" + redirectPath];
+    if (opts.tier) {
+      params.push("tier=" + encodeURIComponent(opts.tier));
+    }
+    params.push("utm_source=" + encodeURIComponent(opts.utmSource || "facebook"));
+    params.push("utm_medium=" + encodeURIComponent(opts.utmMedium || "team"));
+    params.push("utm_campaign=" + encodeURIComponent(sanitizeSlug(opts.slug)));
+    params.push("utm_content=" + encodeURIComponent(opts.utmContent || "pinned_comment"));
+    return baseUrl + "/discount/" + encodeURIComponent(code) + "?" + params.join("&");
   }
 
   function buildFacebookComment(destinationId, code, url) {
     if (destinationId === "scalp_comb") {
       return (
-        "Here is the Precision Scalp Oil Applicator Comb from the video (ships empty so you can fill it with your favorite lightweight hair oil): " +
+        "Here is the 63g Precision Scalp Oil Applicator Comb from the video (100% manual, ships empty so you can fill it with your favorite lightweight scalp oil): " +
         url +
         "\nCode " +
         code +
-        " applies automatically at checkout for 15% off."
+        " applies automatically for 15% off ($25.46) — plus automatic $5 off any 2 items or $10 off 3+ items, with Free US Shipping."
       );
     }
     if (destinationId === "hair_towel") {
       return (
-        "Here is the 100g Plush Coral Fleece Hair Towel Wrap from the video (extra gentle on wet hair with zero tugging): " +
+        "Here is the lightweight 90-100g Plush Coral Fleece Hair Towel Wrap from the video (gentle on damp hair with zero heavy bath-towel drag): " +
         url +
         "\nCode " +
         code +
-        " applies automatically at checkout for 15% off."
+        " applies automatically for 15% off ($21.25) — plus automatic $5 off any 2 items or $10 off 3+ items, with Free US Shipping."
+      );
+    }
+    if (destinationId === "trio_set") {
+      return (
+        "Here is our 3-Piece Wash-Day Set (1 Precision Scalp Oil Applicator Comb [ships empty] + 2 Plush Coral Fleece Hair Towel Wraps): " +
+        url +
+        "\nCode " +
+        code +
+        " (15% off) stacks with automatic $10 bundle savings at checkout ($57.96 total + Free US Shipping)."
       );
     }
     return (
-      "Here is the Wash-Day Duo from Simple Life Rituals (Precision Scalp Oil Applicator Comb + 100g Plush Coral Fleece Hair Towel Wrap): " +
+      "Here is The Wash-Day Duo from Simple Life Rituals (63g Precision Scalp Oil Applicator Comb [ships empty] + Plush Coral Fleece Hair Towel Wrap): " +
       url +
       "\nCode " +
       code +
-      " applies automatically at checkout for 15% off."
+      " (15% off) stacks with automatic $5 bundle savings at checkout ($41.71 total + Free US Shipping)."
     );
   }
 
@@ -204,42 +189,39 @@
     if (channelId === "pinterest_pin") {
       if (destinationId === "scalp_comb") {
         return (
-          "Simple, mess-free wash-day prep with the Precision Scalp Oil Applicator Comb from Simple Life Rituals (ships empty for your favorite lightweight oil). Save 15% at checkout with code " +
+          "Mess-free pre-wash scalp oiling with the manual 63g Precision Scalp Oil Applicator Comb (ships empty for your favorite lightweight oil). Save 15% with code " +
           code +
-          ".\nDestination URL: " +
+          " + auto $5 off 2 items.\nDestination URL: " +
           url
         );
       }
       if (destinationId === "hair_towel") {
         return (
-          "Cozy post-shower routine with the 100g Plush Coral Fleece Hair Towel Wrap from Simple Life Rituals — soft, absorbent, and gentle on wet strands. Save 15% at checkout with code " +
+          "Featherlight 90-100g Plush Coral Fleece Hair Towel Wrap for calmer post-wash mornings. Save 15% with code " +
           code +
-          ".\nDestination URL: " +
+          " + auto $5 off 2 items.\nDestination URL: " +
           url
         );
       }
       return (
-        "Cozy wash-day essentials from Simple Life Rituals: Precision Scalp Oil Applicator Comb (ships empty) + 100g Plush Coral Fleece Hair Towel Wrap. Save 15% automatically with code " +
+        "Simple Life Rituals Wash-Day Duo: manual 63g Scalp Oil Comb (ships empty) + Plush Coral Fleece Hair Towel Wrap. Save 15% with " +
         code +
-        ".\nDestination URL: " +
+        " + extra $5 auto bundle discount ($41.71).\nDestination URL: " +
         url
       );
     }
-
     return (
-      "Cozy wash-day hair care essentials | Save 15% with code " +
+      "Calm wash-day hair care essentials | Auto 15% off (" +
       code +
-      "\nBio Link URL: " +
+      ") + $5/$10 bundle savings\nLink URL: " +
       url
     );
   }
 
   function flattenPages(config) {
     var result = [];
-    var partners = Array.isArray(config.partners) ? config.partners : [];
-    partners.forEach(function (partner) {
-      var pages = Array.isArray(partner.pages) ? partner.pages : [];
-      pages.forEach(function (page) {
+    (config.partners || []).forEach(function (partner) {
+      (partner.pages || []).forEach(function (page) {
         result.push({
           partnerId: partner.id,
           partnerName: partner.partnerName,
@@ -248,9 +230,13 @@
           status: partner.status || "active",
           slug: page.slug,
           name: page.name,
-          platform: page.platform || "Social",
+          tagline: page.tagline || "",
+          monogram: page.monogram || page.name.slice(0, 2).toUpperCase(),
+          facebookUrl: page.facebookUrl || "",
+          platform: page.platform || "Facebook",
+          focusLabel: page.focusLabel || "",
           defaultChannel: page.defaultChannel || "fb_comment",
-          defaultDestination: page.defaultDestination || "home_duo"
+          defaultDestination: page.defaultDestination || "scalp_comb"
         });
       });
     });
@@ -259,98 +245,120 @@
 
   function findById(list, id) {
     for (var i = 0; i < list.length; i += 1) {
-      if (list[i].id === id) {
-        return list[i];
-      }
+      if (list[i].id === id) return list[i];
     }
     return list[0] || null;
   }
 
   function findPageBySlug(slug) {
     for (var i = 0; i < state.flatPages.length; i += 1) {
-      if (state.flatPages[i].slug === slug) {
-        return state.flatPages[i];
-      }
+      if (state.flatPages[i].slug === slug) return state.flatPages[i];
     }
     return state.flatPages[0] || null;
   }
 
-  function populateSelects() {
-    dom.pageSelect.innerHTML = "";
-    state.flatPages.forEach(function (item) {
-      var opt = document.createElement("option");
-      opt.value = item.slug;
-      var suffix = item.status === "placeholder" ? " [Placeholder]" : "";
-      opt.textContent = item.name + " (" + item.slug + " / " + item.discountCode + ")" + suffix;
-      dom.pageSelect.appendChild(opt);
-    });
+  function renderPageCards() {
+    dom.pageCards.innerHTML = "";
+    state.flatPages.forEach(function (page) {
+      var active = !state.customOverride && state.selectedSlug === page.slug;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "page-pick-card" + (active ? " is-active" : "");
+      btn.setAttribute("aria-pressed", String(active));
 
-    dom.channelSelect.innerHTML = "";
-    state.config.channels.forEach(function (ch) {
-      var opt = document.createElement("option");
-      opt.value = ch.id;
-      opt.textContent = ch.label + " (utm_source=" + ch.utmSource + ", utm_content=" + ch.utmContent + ")";
-      dom.channelSelect.appendChild(opt);
-    });
+      var avatar = document.createElement("span");
+      avatar.className = "page-pick-card__avatar";
+      avatar.textContent = page.monogram;
 
-    dom.destSelect.innerHTML = "";
+      var body = document.createElement("span");
+      body.className = "page-pick-card__body";
+
+      var nameEl = document.createElement("strong");
+      nameEl.className = "page-pick-card__name";
+      nameEl.textContent = page.name;
+
+      var codeEl = document.createElement("span");
+      codeEl.className = "page-pick-card__code";
+      codeEl.textContent = "Mã " + page.discountCode + " · Giảm 15% + $5/$10";
+
+      var focusEl = document.createElement("span");
+      focusEl.className = "page-pick-card__focus";
+      focusEl.textContent = page.focusLabel || page.tagline;
+
+      body.append(nameEl, codeEl, focusEl);
+      btn.append(avatar, body);
+      btn.addEventListener("click", function () {
+        state.customOverride = null;
+        state.selectedSlug = page.slug;
+        state.selectedDestId = page.defaultDestination;
+        state.selectedChannelId = page.defaultChannel;
+        renderAllInteractive();
+      });
+      dom.pageCards.appendChild(btn);
+    });
+  }
+
+  function renderDestPills() {
+    dom.destPills.innerHTML = "";
     state.config.destinations.forEach(function (dest) {
-      var opt = document.createElement("option");
-      opt.value = dest.id;
-      opt.textContent = dest.label;
-      dom.destSelect.appendChild(opt);
+      var active = state.selectedDestId === dest.id;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "choice-pill" + (active ? " is-active" : "");
+      btn.setAttribute("aria-pressed", String(active));
+
+      var title = document.createElement("strong");
+      title.textContent = dest.shortLabel;
+
+      var sub = document.createElement("span");
+      sub.textContent = dest.price;
+
+      btn.append(title, sub);
+      btn.addEventListener("click", function () {
+        state.selectedDestId = dest.id;
+        renderDestPills();
+        renderOutputs();
+      });
+      dom.destPills.appendChild(btn);
     });
-
-    if (state.flatPages.length > 0) {
-      applyPresetDefaults(state.flatPages[0]);
-    }
   }
 
-  function applyPresetDefaults(page) {
-    if (!page) {
-      return;
-    }
-    dom.pageSelect.value = page.slug;
-    dom.channelSelect.value = page.defaultChannel;
-    dom.destSelect.value = page.defaultDestination;
-    dom.customSlug.value = page.slug;
-    dom.customCode.value = page.discountCode;
-  }
-
-  function setMode(nextMode) {
-    state.mode = nextMode;
-    var isPreset = nextMode === "preset";
-    dom.modePresetBtn.setAttribute("aria-pressed", String(isPreset));
-    dom.modeCustomBtn.setAttribute("aria-pressed", String(!isPreset));
-    dom.presetFields.classList.toggle("is-hidden", !isPreset);
-    dom.customFields.classList.toggle("is-hidden", isPreset);
-    renderOutputs();
+  function renderChannelPills() {
+    dom.channelPills.innerHTML = "";
+    state.config.channels.forEach(function (ch) {
+      var active = state.selectedChannelId === ch.id;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "mini-pill" + (active ? " is-active" : "");
+      btn.setAttribute("aria-pressed", String(active));
+      btn.textContent = ch.shortLabel || ch.label;
+      btn.addEventListener("click", function () {
+        state.selectedChannelId = ch.id;
+        renderChannelPills();
+        renderOutputs();
+      });
+      dom.channelPills.appendChild(btn);
+    });
   }
 
   function getActiveInputs() {
-    var channel = findById(state.config.channels, dom.channelSelect.value);
-    var destination = findById(state.config.destinations, dom.destSelect.value);
-    var slug = "team_p1_page1";
-    var code = "TEAM15";
-    var isPlaceholder = false;
+    var page = findPageBySlug(state.selectedSlug);
+    var channel = findById(state.config.channels, state.selectedChannelId);
+    var destination = findById(state.config.destinations, state.selectedDestId);
 
-    if (state.mode === "preset") {
-      var page = findPageBySlug(dom.pageSelect.value);
-      if (page) {
-        slug = page.slug;
-        code = page.discountCode;
-        isPlaceholder = page.status === "placeholder";
-      }
-    } else {
-      slug = sanitizeSlug(dom.customSlug.value);
-      code = sanitizeCode(dom.customCode.value);
-      isPlaceholder = code === "TEAM15";
+    var slug = state.customOverride ? sanitizeSlug(state.customOverride.slug) : page.slug;
+    var code = state.customOverride ? sanitizeCode(state.customOverride.code) : page.discountCode;
+    var path = destination.path;
+    if (destination.id === "wash_day_duo" && slug === "lauren_mitchell" && destination.wrapPath) {
+      path = destination.wrapPath;
     }
 
     return {
+      page: page,
       slug: slug,
       code: code,
-      isPlaceholder: isPlaceholder,
+      path: path,
+      tier: destination.tier || "",
       channel: channel,
       destination: destination
     };
@@ -358,131 +366,124 @@
 
   function renderOutputs() {
     var current = getActiveInputs();
-    if (!current.channel || !current.destination) {
-      return;
-    }
+    if (!current.channel || !current.destination) return;
 
     var fullUrl = buildPartnerLink({
       code: current.code,
-      path: current.destination.path,
+      path: current.path,
+      tier: current.tier,
       utmSource: current.channel.utmSource,
       utmMedium: current.channel.utmMedium,
       slug: current.slug,
       utmContent: current.channel.utmContent
     });
 
-    var fbComment = buildFacebookComment(current.destination.id, current.code, fullUrl);
-    var bioCopy = buildBioOrPinCopy(current.channel.id, current.destination.id, current.code, fullUrl);
-
+    dom.activeCodeBadge.textContent = current.code + " · 15% + $5/$10";
     dom.outputLink.textContent = fullUrl;
     dom.testLinkAnchor.href = fullUrl;
-    dom.outputFbComment.textContent = fbComment;
-    dom.outputBioCopy.textContent = bioCopy;
-    dom.outputBioHeading.textContent =
-      current.channel.id === "pinterest_pin"
-        ? "Pinterest Pin Copy (Tiếng Anh US)"
-        : "Instagram / TikTok Bio Copy (Tiếng Anh US)";
 
-    dom.placeholderNotice.classList.toggle("is-hidden", !current.isPlaceholder);
+    if (dom.openFbAnchor) {
+      if (current.page && current.page.facebookUrl) {
+        dom.openFbAnchor.href = current.page.facebookUrl;
+        dom.openFbAnchor.textContent = "Mở Page " + current.page.name;
+        dom.openFbAnchor.classList.remove("is-hidden");
+      } else {
+        dom.openFbAnchor.classList.add("is-hidden");
+      }
+    }
+
+    dom.outputFbComment.textContent = buildFacebookComment(current.destination.id, current.code, fullUrl);
+    dom.outputBioCopy.textContent = buildBioOrPinCopy(current.channel.id, current.destination.id, current.code, fullUrl);
   }
 
   function renderPagesTable() {
+    if (!dom.pagesTableBody) return;
     dom.pagesTableBody.innerHTML = "";
-
     state.flatPages.forEach(function (page) {
-      var channel = findById(state.config.channels, page.defaultChannel);
-      var destination = findById(state.config.destinations, page.defaultDestination);
-      var defaultUrl = buildPartnerLink({
+      var ch = findById(state.config.channels, page.defaultChannel);
+      var dest = findById(state.config.destinations, page.defaultDestination);
+      var url = buildPartnerLink({
         code: page.discountCode,
-        path: destination.path,
-        utmSource: channel.utmSource,
-        utmMedium: channel.utmMedium,
+        path: dest.path,
+        tier: dest.tier || "",
+        utmSource: ch.utmSource,
+        utmMedium: ch.utmMedium,
         slug: page.slug,
-        utmContent: channel.utmContent
+        utmContent: ch.utmContent
       });
 
       var tr = document.createElement("tr");
 
       var tdPage = document.createElement("td");
-      var strongName = document.createElement("strong");
-      strongName.textContent = page.name;
-      var metaLine = document.createElement("div");
-      metaLine.className = "field-help";
-      metaLine.textContent = page.partnerName + " | utm_campaign=" + page.slug;
-      tdPage.appendChild(strongName);
-      tdPage.appendChild(metaLine);
+      var strong = document.createElement("strong");
+      strong.textContent = page.name;
+      var meta = document.createElement("div");
+      meta.className = "field-help";
+      meta.textContent = "slug: " + page.slug;
+      tdPage.append(strong, meta);
 
       var tdCode = document.createElement("td");
-      var codeBadge = document.createElement("span");
-      codeBadge.className = "badge badge-forest";
-      codeBadge.textContent = page.discountCode + " (" + page.discountLabel + ")";
-      tdCode.appendChild(codeBadge);
+      var badge = document.createElement("span");
+      badge.className = "badge badge-forest";
+      badge.textContent = page.discountCode + " (15% + $5/$10)";
+      tdCode.appendChild(badge);
 
-      if (page.status === "placeholder") {
-        var placeholderBreak = document.createElement("div");
-        placeholderBreak.style.marginTop = "8px";
-        var placeholderBadge = document.createElement("span");
-        placeholderBadge.className = "badge badge-placeholder";
-        placeholderBadge.textContent = "Placeholder";
-        placeholderBreak.appendChild(placeholderBadge);
-        tdCode.appendChild(placeholderBreak);
-      }
-
-      var tdDefault = document.createElement("td");
-      tdDefault.textContent = channel.label + " -> " + destination.shortLabel;
+      var tdDef = document.createElement("td");
+      tdDef.textContent = (ch.shortLabel || ch.label) + " -> " + dest.shortLabel;
 
       var tdUrl = document.createElement("td");
-      var urlSpan = document.createElement("span");
-      urlSpan.className = "table-url";
-      urlSpan.textContent = defaultUrl;
-      tdUrl.appendChild(urlSpan);
+      var spanUrl = document.createElement("span");
+      spanUrl.className = "table-url";
+      spanUrl.textContent = url;
+      tdUrl.appendChild(spanUrl);
 
-      var tdActions = document.createElement("td");
-      var actionWrap = document.createElement("div");
-      actionWrap.className = "table-actions";
+      var tdAct = document.createElement("td");
+      var wrap = document.createElement("div");
+      wrap.className = "table-actions";
 
-      var copyBtn = document.createElement("button");
-      copyBtn.type = "button";
-      copyBtn.className = "btn btn-primary btn-compact";
-      copyBtn.textContent = "Copy Link";
-      copyBtn.addEventListener("click", function () {
-        copyText(defaultUrl, copyBtn, "Đã copy");
+      var cBtn = document.createElement("button");
+      cBtn.type = "button";
+      cBtn.className = "btn btn-primary btn-compact";
+      cBtn.textContent = "Copy Link";
+      cBtn.addEventListener("click", function () {
+        copyText(url, cBtn, "Đã copy");
       });
 
-      var loadBtn = document.createElement("button");
-      loadBtn.type = "button";
-      loadBtn.className = "btn btn-secondary btn-compact";
-      loadBtn.textContent = "Dùng mẫu này";
-      loadBtn.addEventListener("click", function () {
-        setMode("preset");
-        applyPresetDefaults(page);
-        renderOutputs();
-        var genSection = document.getElementById("link-generator");
-        if (genSection) {
-          genSection.scrollIntoView({ behavior: "smooth" });
-        }
+      var uBtn = document.createElement("button");
+      uBtn.type = "button";
+      uBtn.className = "btn btn-secondary btn-compact";
+      uBtn.textContent = "Chọn Page này";
+      uBtn.addEventListener("click", function () {
+        state.customOverride = null;
+        state.selectedSlug = page.slug;
+        state.selectedDestId = page.defaultDestination;
+        state.selectedChannelId = page.defaultChannel;
+        renderAllInteractive();
+        document.getElementById("quick-copy")?.scrollIntoView({ behavior: "smooth" });
       });
 
-      actionWrap.appendChild(copyBtn);
-      actionWrap.appendChild(loadBtn);
-      tdActions.appendChild(actionWrap);
-
-      tr.appendChild(tdPage);
-      tr.appendChild(tdCode);
-      tr.appendChild(tdDefault);
-      tr.appendChild(tdUrl);
-      tr.appendChild(tdActions);
+      wrap.append(cBtn, uBtn);
+      tdAct.appendChild(wrap);
+      tr.append(tdPage, tdCode, tdDef, tdUrl, tdAct);
       dom.pagesTableBody.appendChild(tr);
     });
   }
 
-  function announce(message) {
-    if (dom.liveStatus) {
-      dom.liveStatus.textContent = "";
-      window.setTimeout(function () {
-        dom.liveStatus.textContent = message;
-      }, 40);
-    }
+  function renderAllInteractive() {
+    renderPageCards();
+    renderDestPills();
+    renderChannelPills();
+    renderOutputs();
+  }
+
+  function showToast(msg) {
+    if (!dom.copyToast) return;
+    dom.copyToast.textContent = msg;
+    dom.copyToast.classList.remove("is-hidden");
+    clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () {
+      dom.copyToast.classList.add("is-hidden");
+    }, 3500);
   }
 
   function fallbackCopy(text) {
@@ -496,7 +497,7 @@
     var ok = false;
     try {
       ok = document.execCommand("copy");
-    } catch (err) {
+    } catch (e) {
       ok = false;
     }
     document.body.removeChild(temp);
@@ -504,9 +505,7 @@
   }
 
   function flashButton(button, copiedText) {
-    if (!button) {
-      return;
-    }
+    if (!button) return;
     var original = button.getAttribute("data-label") || button.textContent;
     button.setAttribute("data-label", original);
     button.textContent = copiedText;
@@ -514,103 +513,81 @@
     window.setTimeout(function () {
       button.textContent = original;
       button.classList.remove("btn-copied");
-    }, 1800);
+    }, 2000);
   }
 
-  function copyText(text, button, copiedText) {
+  function copyText(text, button, copiedLabel) {
+    var done = function () {
+      flashButton(button, copiedLabel || "Đã copy!");
+      showToast("Đã copy xong! Bây giờ mở Facebook và dán vào nhé.");
+      if (dom.liveStatus) dom.liveStatus.textContent = "Đã sao chép vào clipboard.";
+    };
     if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard
-        .writeText(text)
-        .then(function () {
-          flashButton(button, copiedText || "Đã copy");
-          announce("Đã sao chép nội dung vào clipboard.");
-        })
-        .catch(function () {
-          if (fallbackCopy(text)) {
-            flashButton(button, copiedText || "Đã copy");
-            announce("Đã sao chép nội dung vào clipboard.");
-          }
-        });
+      navigator.clipboard.writeText(text).then(done).catch(function () {
+        if (fallbackCopy(text)) done();
+      });
       return;
     }
-    if (fallbackCopy(text)) {
-      flashButton(button, copiedText || "Đã copy");
-      announce("Đã sao chép nội dung vào clipboard.");
-    }
+    if (fallbackCopy(text)) done();
   }
 
   function bindEvents() {
-    dom.modePresetBtn.addEventListener("click", function () {
-      setMode("preset");
-    });
-
-    dom.modeCustomBtn.addEventListener("click", function () {
-      setMode("custom");
-    });
-
-    dom.pageSelect.addEventListener("change", function () {
-      var selected = findPageBySlug(dom.pageSelect.value);
-      if (selected) {
-        dom.channelSelect.value = selected.defaultChannel;
-        dom.destSelect.value = selected.defaultDestination;
-      }
-      renderOutputs();
-    });
-
-    dom.channelSelect.addEventListener("change", renderOutputs);
-    dom.destSelect.addEventListener("change", renderOutputs);
-    dom.customSlug.addEventListener("input", renderOutputs);
-    dom.customCode.addEventListener("input", renderOutputs);
-
     dom.copyLinkBtn.addEventListener("click", function () {
-      copyText(dom.outputLink.textContent, dom.copyLinkBtn, "Đã copy Link");
+      copyText(dom.outputLink.textContent, dom.copyLinkBtn, "ĐÃ COPY LINK!");
     });
-
     dom.copyFbBtn.addEventListener("click", function () {
-      copyText(dom.outputFbComment.textContent, dom.copyFbBtn, "Đã copy Comment");
+      copyText(dom.outputFbComment.textContent, dom.copyFbBtn, "ĐÃ COPY BÌNH LUẬN!");
     });
-
     dom.copyBioBtn.addEventListener("click", function () {
       copyText(dom.outputBioCopy.textContent, dom.copyBioBtn, "Đã copy Bio / Pin");
+    });
+
+    dom.applyCustomBtn?.addEventListener("click", function () {
+      var slug = sanitizeSlug(dom.customSlug.value);
+      var code = sanitizeCode(dom.customCode.value);
+      state.customOverride = { slug: slug, code: code };
+      renderAllInteractive();
+      showToast("Đang dùng mã tùy chỉnh " + code + " (" + slug + ").");
+      document.getElementById("quick-copy")?.scrollIntoView({ behavior: "smooth" });
+    });
+
+    dom.resetPresetBtn?.addEventListener("click", function () {
+      state.customOverride = null;
+      renderAllInteractive();
+      showToast("Đã quay lại danh sách Page chuẩn.");
     });
   }
 
   function hydrateDom() {
-    dom.modePresetBtn = document.getElementById("mode-preset");
-    dom.modeCustomBtn = document.getElementById("mode-custom");
-    dom.presetFields = document.getElementById("preset-fields");
-    dom.customFields = document.getElementById("custom-fields");
-    dom.pageSelect = document.getElementById("page-select");
-    dom.customSlug = document.getElementById("custom-slug");
-    dom.customCode = document.getElementById("custom-code");
-    dom.channelSelect = document.getElementById("channel-select");
-    dom.destSelect = document.getElementById("dest-select");
+    dom.pageCards = document.getElementById("page-cards");
+    dom.destPills = document.getElementById("dest-pills");
+    dom.channelPills = document.getElementById("channel-pills");
+    dom.copyToast = document.getElementById("copy-toast");
+    dom.activeCodeBadge = document.getElementById("active-code-badge");
     dom.outputLink = document.getElementById("output-link");
     dom.testLinkAnchor = document.getElementById("test-link-anchor");
+    dom.openFbAnchor = document.getElementById("open-fb-anchor");
     dom.outputFbComment = document.getElementById("output-fb-comment");
-    dom.outputBioHeading = document.getElementById("output-bio-heading");
     dom.outputBioCopy = document.getElementById("output-bio-copy");
     dom.copyLinkBtn = document.getElementById("copy-link-btn");
     dom.copyFbBtn = document.getElementById("copy-fb-btn");
     dom.copyBioBtn = document.getElementById("copy-bio-btn");
-    dom.placeholderNotice = document.getElementById("placeholder-notice");
+    dom.customSlug = document.getElementById("custom-slug");
+    dom.customCode = document.getElementById("custom-code");
+    dom.applyCustomBtn = document.getElementById("apply-custom-btn");
+    dom.resetPresetBtn = document.getElementById("reset-preset-btn");
     dom.pagesTableBody = document.getElementById("pages-table-body");
     dom.liveStatus = document.getElementById("live-status");
   }
 
   function loadConfig() {
     return fetch("./partners-config.json", { cache: "no-store" })
-      .then(function (response) {
-        if (!response.ok) {
-          throw new Error("Config HTTP " + response.status);
-        }
-        return response.json();
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
       })
-      .then(function (json) {
-        if (json && json.brand && Array.isArray(json.partners)) {
-          return json;
-        }
-        return FALLBACK_CONFIG;
+      .then(function (j) {
+        return j && j.brand && Array.isArray(j.partners) ? j : FALLBACK_CONFIG;
       })
       .catch(function () {
         return FALLBACK_CONFIG;
@@ -619,16 +596,18 @@
 
   function init() {
     hydrateDom();
-    if (!dom.pageSelect) {
-      return;
-    }
+    if (!dom.pageCards) return;
     bindEvents();
     loadConfig().then(function (config) {
       state.config = config;
       state.flatPages = flattenPages(config);
-      populateSelects();
+      if (state.flatPages.length > 0) {
+        state.selectedSlug = state.flatPages[0].slug;
+        state.selectedDestId = state.flatPages[0].defaultDestination;
+        state.selectedChannelId = state.flatPages[0].defaultChannel;
+      }
+      renderAllInteractive();
       renderPagesTable();
-      renderOutputs();
     });
   }
 

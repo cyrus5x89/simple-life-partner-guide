@@ -922,3 +922,234 @@ pre {
   white-space: nowrap;
   border: 0;
 }
+
+/* v2.0 Low-Tech One-Tap UI */
+.hero-card--compact .hero-actions {
+  margin-bottom: 0;
+}
+
+.step-block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.step-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.step-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  background-color: var(--color-crimson);
+  color: var(--bg-input);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.step-heading__text {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+  color: var(--color-forest-deep);
+}
+
+.page-card-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.page-pick-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 72px;
+  padding: 12px 16px;
+  text-align: left;
+  border-radius: 12px;
+  border: 2px solid var(--color-border);
+  background-color: var(--bg-input);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.page-pick-card:hover {
+  border-color: var(--color-forest);
+}
+
+.page-pick-card.is-active {
+  background-color: var(--color-forest);
+  border-color: var(--color-forest);
+  color: var(--bg-input);
+}
+
+.page-pick-card__avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 9999px;
+  background-color: var(--color-forest-soft);
+  color: var(--color-forest-deep);
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.page-pick-card.is-active .page-pick-card__avatar {
+  background-color: var(--bg-canvas);
+  color: var(--color-forest-deep);
+}
+
+.page-pick-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.page-pick-card__name {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+}
+
+.page-pick-card__code {
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--color-forest);
+}
+
+.page-pick-card.is-active .page-pick-card__code {
+  color: var(--bg-surface);
+}
+
+.page-pick-card__focus {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--color-ink-muted);
+}
+
+.page-pick-card.is-active .page-pick-card__focus {
+  color: var(--color-border);
+}
+
+.pill-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.choice-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  min-height: 64px;
+  padding: 12px;
+  text-align: left;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  background-color: var(--bg-input);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+.choice-pill span {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--color-ink-muted);
+}
+
+.choice-pill.is-active {
+  background-color: var(--color-forest);
+  border-color: var(--color-forest);
+  color: var(--bg-input);
+}
+
+.choice-pill.is-active span {
+  color: var(--bg-surface);
+}
+
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mini-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  background-color: var(--bg-input);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mini-pill.is-active {
+  background-color: var(--color-forest);
+  border-color: var(--color-forest);
+  color: var(--bg-input);
+}
+
+.btn-big {
+  min-height: 56px;
+  padding: 12px 24px;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.copy-toast {
+  padding: 12px 16px;
+  border-radius: 8px;
+  background-color: var(--color-forest-soft);
+  border: 2px solid var(--color-forest);
+  color: var(--color-forest-deep);
+  font-size: 15px;
+  line-height: 24px;
+  font-weight: 700;
+}
+
+.output-box--soft {
+  background-color: var(--bg-surface);
+}
+
+.admin-body h3 {
+  margin: 24px 0 12px 0;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 24px;
+  color: var(--color-forest-deep);
+}
+
+.admin-body h3:first-child {
+  margin-top: 0;
+}

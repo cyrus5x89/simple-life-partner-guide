@@ -1,107 +1,137 @@
 {
+  "version": "2.0",
   "brand": {
     "name": "Simple Life Rituals",
     "baseUrl": "https://simpleliferituals.com",
-    "supportEmail": "info@simpleliferituals.com"
+    "supportEmail": "info@simpleliferituals.com",
+    "sampleFacebookPage": {
+      "name": "Simple Life Rituals",
+      "url": "https://www.facebook.com/profile.php?id=61598257680794",
+      "websiteDisplay": "simpleliferituals.com"
+    }
   },
   "destinations": [
     {
-      "id": "home_duo",
-      "label": "Homepage / Wash-Day Duo",
-      "shortLabel": "Wash-Day Duo",
-      "path": "/#wash-day-duo",
-      "price": "Duo Bundle",
-      "summary": "Homepage featuring the Wash-Day Duo bundle"
-    },
-    {
-      "id": "homepage",
-      "label": "Homepage (Storefront)",
-      "shortLabel": "Homepage",
-      "path": "/",
-      "price": "All Products",
-      "summary": "Simple Life Rituals main storefront"
-    },
-    {
       "id": "scalp_comb",
-      "label": "Precision Scalp Oil Applicator Comb ($29.95)",
-      "shortLabel": "Scalp Oil Comb ($29.95)",
+      "label": "Lược Tra Dầu Da Đầu ($29.95 -> $25.46)",
+      "shortLabel": "Lược Tra Dầu",
+      "badge": "Best cho Melissa",
       "path": "/products/precision-scalp-oil-applicator-comb",
-      "price": "$29.95",
-      "summary": "Mess-free scalp oil applicator comb (ships empty)"
+      "tier": "",
+      "price": "$25.46 (giảm 15%)",
+      "summary": "Precision Scalp Oil Applicator Comb (63g, giao rỗng không kèm dầu)"
     },
     {
       "id": "hair_towel",
-      "label": "Hair Towel Wrap ($25.00)",
-      "shortLabel": "Hair Towel Wrap ($25.00)",
+      "label": "Khăn Quấn Tóc Siêu Nhẹ ($25.00 -> $21.25)",
+      "shortLabel": "Khăn Quấn Tóc",
+      "badge": "Best cho Lauren",
       "path": "/products/hair-towel-wrap",
-      "price": "$25.00",
-      "summary": "100g plush coral fleece hair towel wrap"
+      "tier": "",
+      "price": "$21.25 (giảm 15%)",
+      "summary": "Lightweight Plush Coral Fleece Hair Towel Wrap (90g/100g)"
+    },
+    {
+      "id": "wash_day_duo",
+      "label": "Combo 2 Món: Lược + Khăn ($54.95 -> $41.71)",
+      "shortLabel": "Combo 2 Món",
+      "badge": "Giảm 15% + Tự trừ $5",
+      "path": "/products/precision-scalp-oil-applicator-comb",
+      "wrapPath": "/products/hair-towel-wrap",
+      "tier": "duo",
+      "price": "$41.71 (tiết kiệm $13.24)",
+      "summary": "The Wash-Day Duo: Lược Tra Dầu + Khăn Quấn Tóc (tự trừ $5 + 15%)"
+    },
+    {
+      "id": "trio_set",
+      "label": "Set 3 Món: 1 Lược + 2 Khăn ($79.95 -> $57.96)",
+      "shortLabel": "Set 3 Món",
+      "badge": "Giảm 15% + Tự trừ $10",
+      "path": "/products/hair-towel-wrap",
+      "tier": "trio",
+      "price": "$57.96 (tiết kiệm $21.99)",
+      "summary": "3-Piece Wash-Day Set: 1 Lược + 2 Khăn (tự trừ $10 + 15%)"
     }
   ],
   "channels": [
     {
-      "id": "fb_cta",
-      "label": "Facebook Page CTA",
-      "utmSource": "facebook",
-      "utmMedium": "team",
-      "utmContent": "page_cta"
-    },
-    {
       "id": "fb_comment",
-      "label": "Facebook Pinned Comment",
+      "label": "Bình luận ghim dưới Reels / Bài viết",
+      "shortLabel": "Bình luận Reels",
       "utmSource": "facebook",
       "utmMedium": "team",
       "utmContent": "pinned_comment"
     },
     {
+      "id": "fb_cta",
+      "label": "Nút Tìm hiểu thêm (Learn more) đầu Page",
+      "shortLabel": "Nút Đầu Page",
+      "utmSource": "facebook",
+      "utmMedium": "team",
+      "utmContent": "page_cta"
+    },
+    {
+      "id": "fb_intro",
+      "label": "Link Website phần Giới thiệu (Intro / About)",
+      "shortLabel": "Giới thiệu Page",
+      "utmSource": "facebook",
+      "utmMedium": "team",
+      "utmContent": "page_intro"
+    },
+    {
       "id": "ig_bio",
-      "label": "Instagram Bio",
+      "label": "Instagram Bio Link",
+      "shortLabel": "Instagram Bio",
       "utmSource": "instagram",
       "utmMedium": "team",
       "utmContent": "bio_link"
     },
     {
       "id": "pinterest_pin",
-      "label": "Pinterest Pin",
+      "label": "Pinterest Pin Destination URL",
+      "shortLabel": "Pinterest Pin",
       "utmSource": "pinterest",
       "utmMedium": "team",
       "utmContent": "pin_url"
-    },
-    {
-      "id": "tiktok_bio",
-      "label": "TikTok Bio",
-      "utmSource": "tiktok",
-      "utmMedium": "team",
-      "utmContent": "bio_link"
     }
   ],
   "partners": [
     {
-      "id": "partner1",
-      "partnerName": "Partner 1",
-      "discountCode": "TEAM15",
-      "discountLabel": "15% OFF",
-      "status": "placeholder",
+      "id": "melissa_carter",
+      "partnerName": "Melissa Carter",
+      "discountCode": "MELISSA15",
+      "discountLabel": "15% OFF + $5/$10 Bundle",
+      "status": "active",
       "pages": [
         {
-          "slug": "team_p1_page1",
-          "name": "Page 1 - Facebook Reels (Scalp Care)",
+          "slug": "melissa_carter",
+          "name": "Melissa Carter",
+          "tagline": "A little bit of everything",
+          "monogram": "MC",
+          "facebookUrl": "https://www.facebook.com/profile.php?id=61598355357463",
           "platform": "Facebook",
+          "focusLabel": "Chủ lực: Lược Tra Dầu & Combo 2 Món",
           "defaultChannel": "fb_comment",
           "defaultDestination": "scalp_comb"
-        },
+        }
+      ]
+    },
+    {
+      "id": "lauren_mitchell",
+      "partnerName": "Lauren Mitchell",
+      "discountCode": "LAUREN15",
+      "discountLabel": "15% OFF + $5/$10 Bundle",
+      "status": "active",
+      "pages": [
         {
-          "slug": "team_p1_page2",
-          "name": "Page 2 - Instagram (Wash-Day Rituals)",
-          "platform": "Instagram",
-          "defaultChannel": "ig_bio",
-          "defaultDestination": "home_duo"
-        },
-        {
-          "slug": "team_p1_page3",
-          "name": "Page 3 - Pinterest (Cozy Hair Care)",
-          "platform": "Pinterest",
-          "defaultChannel": "pinterest_pin",
+          "slug": "lauren_mitchell",
+          "name": "Lauren Mitchell",
+          "tagline": "Sunshine, messy hair & little adventures",
+          "monogram": "LM",
+          "facebookUrl": "https://www.facebook.com/lauren.mitchell.ST/",
+          "platform": "Facebook",
+          "focusLabel": "Chủ lực: Khăn Quấn Tóc & Combo 2 Món",
+          "defaultChannel": "fb_comment",
           "defaultDestination": "hair_towel"
         }
       ]
